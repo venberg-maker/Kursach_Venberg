@@ -2,7 +2,6 @@
 
 namespace venteh {
 
-    // --- Client ---
     string Client::serialize() const {
         return to_string(id) + ";" + surname + ";" + name + ";" + patronymic + ";" + address + ";" + phone;
     }
@@ -27,7 +26,6 @@ namespace venteh {
         cout << "+----+------+--------------------+--------------------+----------------------+--------------------------+----------------------+\n";
     }
 
-    // --- User ---
     shared_ptr<User> User::fromLine(const string& line) {
         stringstream ss(line); string s;
         getline(ss, s, ';'); int id = stoi(s);
@@ -46,7 +44,6 @@ namespace venteh {
         getline(ss, s, ';'); clientId = stoi(s);
     }
 
-    // --- Car ---
     string Car::serialize() const {
         string opt_str = "";
         for (size_t i = 0; i < options.size(); i++) {
@@ -125,7 +122,6 @@ namespace venteh {
         utils::pause();
     }
 
-    // --- SoldCar ---
     string SoldCar::serialize() const {
         return to_string(id) + ";" + brand + ";" + model + ";" + to_string(year) + ";" + color + ";" + type + ";" +
             to_string(engineVolume) + ";" + to_string(price) + ";" + to_string(clientId) + ";" + seller + ";" + date + ";" + to_string(commission);
@@ -163,7 +159,6 @@ namespace venteh {
         cout << "+----+----+--------------+--------------+------+--------------+-------------+---------+------------+-----------------+--------------+\n";
     }
 
-    // --- Sale ---
     string Sale::serialize() const {
         return to_string(id) + ";" + to_string(carId) + ";" + to_string(clientId) + ";" + seller + ";" + date + ";" + to_string(commission);
     }
@@ -187,7 +182,6 @@ namespace venteh {
         cout << "+----+----------+------------+----------------------+------------+------------------+\n";
     }
 
-    // --- Синглтон ---
     AutoSalon* AutoSalon::instance = nullptr;
     AutoSalon& AutoSalon::getInstance() { if (!instance) instance = new AutoSalon(); return *instance; }
 }

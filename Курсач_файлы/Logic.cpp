@@ -653,5 +653,88 @@ namespace venteh {
             for (size_t i = 0; i < v.size() && i < 5; i++) cout << "| " << setw(2) << right << i + 1 << " | " << setw(20) << left << v[i].first << " | " << setw(8) << right << v[i].second << " |\n";
             cout << "+----+----------------------+----------+\n"; utils::pause();
         }
+
+        void exportReportToFile() {
+            auto& salon = AutoSalon::getInstance();
+            auto& sold = salon.getSoldCars().getAll();
+
+            if (sold.empty()) {
+                cout << "\nÍåò äàííûõ î ïðîäàæàõ äëÿ ôîðìèðîâàíèÿ îò÷åòà.\n";
+                utils::pause();
+                return;
+            }
+
+            ofstream f("report.txt");
+            if (!f.is_open()) {
+                cout << "\nÎøèáêà: íå óäàëîñü ñîçäàòü ôàéë îò÷åòà!\n";
+                utils::pause();
+                return;
+            }
+
+            f << "=========================================================================\n";
+            f << "                  ÎÒ×ÅÒ Î ÏÐÎÄÀÆÀÕ ÀÂÒÎÑÀËÎÍÀ\n";
+            f << "                  Äàòà ôîðìèðîâàíèÿ: " << utils::getCurrentDate() << "\n";
+            f << "-------------------------------------------------------------------------\n\n";
+
+            double rev = 0, comm = 0;
+            for (auto& c : sold) {
+                rev += c->getPrice();
+                comm += c->getCommission();
+            }
+
+            f << "    ÎÁÙÀß ÑÒÀÒÈÑÒÈÊÀ \n";
+            f << "Âñåãî ïðîäàíî àâòîìîáèëåé: " << sold.size() << " øò.\n";
+            f << "Îáùàÿ âûðó÷êà:             " << fixed << setprecision(2) << rev << " $\n";
+            f << "Îáùàÿ êîìèññèÿ àâòîñàëîíà: " << fixed << setprecision(2) << comm << " $\n\n";
+
+            f << "    ÑÏÈÑÎÊ ÏÐÎÄÀÍÍÛÕ ÀÂÒÎÌÎÁÈËÅÉ \n";
+            f << "+-----+-----+--------------+--------------+------+-----------------+--------------+---------+------------+-----------------+\n";
+            f << "| ¹  | ID  | Ìàðêà        | Ìîäåëü       | Ãîä  | Öâåò            | Òèï          | Öåíà,$  | Äàòà       | Ïîêóïàòåëü      |\n";
+            f << "+-----+-----+--------------+--------------+------+-----------------+--------------+---------+------------+-----------------+\n";
+
+            for (size_t i = 0; i < sold.size(); i++) {
+                string buyerName = "Ãîñòü";
+                if (sold[i]->getClientId() > 0) {
+                    auto c = salon.getClients().findById(sold[i]->getClientId());
+                    if (c) buyerName = utils::getInitials(c->getSurname(), c->getName(), c->getPatronymic());
+                }
+
+                string brand = sold[i]->getBrand(); if (brand.length() > 12) brand = brand.substr(0, 10) + "..";
+                string model = sold[i]->getModel(); if (model.length() > 12) model = model.substr(0, 10) + "..";
+                string color = sold[i]->getColor(); if (color.length() > 15) color = color.substr(0, 15) + "..";
+                string type = sold[i]->getType(); if (type.length() > 12) type = type.substr(0, 10) + "..";
+
+                f << "| " << setw(3) << right << i + 1 << " | " << setw(3) << right << sold[i]->getId() << " | "
+                    << setw(12) << left << brand << " | " << setw(12) << left << model << " | "
+                    << setw(4) << right << sold[i]->getYear() << " | " << setw(15) << left << color << " | "
+                    << setw(12) << left << type << " | " << setw(7) << right << fixed << setprecision(0) << sold[i]->getPrice() << " | "
+                    << setw(10) << left << sold[i]->getDate() << " | " << setw(15) << left << buyerName << " |\n";
+            }
+            f << "+-----+-----+--------------+--------------+------+-----------------+--------------+---------+------------+-----------------+\n\n";
+
+            map<string, int> stats;
+            for (auto& c : sold) {
+                stats[string(c->getBrand()) + " " + c->getModel()]++;
+            }
+            vector<pair<string, int>> v(stats.begin(), stats.end());
+            sort(v.begin(), v.end(), [](auto& a, auto& b) { return a.second > b.second; });
+
+            f << "    ÒÎÏ-5 ÑÀÌÛÕ ÂÎÑÒÐÅÁÎÂÀÍÍÛÕ ÌÎÄÅËÅÉ\n";
+            f << "+-----+----------------------+----------+\n";
+            f << "| ¹  | Ìîäåëü               | Ïðîäàæ   |\n";
+            f << "+-----+----------------------+----------+\n";
+            for (size_t i = 0; i < v.size() && i < 5; i++) {
+                f << "| " << setw(3) << right << i + 1 << " | " << setw(20) << left << v[i].first << " | " << setw(8) << right << v[i].second << " |\n";
+            }
+            f << "+-----+----------------------+----------+\n";
+            f << "\n-------------------------------------------------------------------------\n";
+            f << "                    ÊÎÍÅÖ ÎÒ×ÅÒÀ\n";
+            f << "=========================================================================\n";
+
+            f.close();
+            system("cls");
+            cout << "\nÎò÷åò óñïåøíî âûãðóæåí â ôàéë 'report.txt'!\n";
+            utils::pause();
+        }
     }
 }

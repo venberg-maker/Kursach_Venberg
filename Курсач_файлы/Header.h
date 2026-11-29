@@ -19,7 +19,6 @@ using namespace std;
 
 namespace venteh {
 
-    // Исключения
     class AutoSalonException : public exception {
     protected: string message;
     public:
@@ -39,7 +38,6 @@ namespace venteh {
     public: LimitException(const string& msg) : AutoSalonException("Ошибка лимита: " + msg) {}
     };
 
-    // Утилиты
     namespace utils {
         void gotoxy(int x, int y);
         void setColor(int color);
@@ -57,7 +55,6 @@ namespace venteh {
         bool verifyPassword(const string& password, const string& stored);
     }
 
-    // Базовые классы
     class Entity {
     protected:
         int id;
@@ -268,7 +265,6 @@ namespace venteh {
         void printHead() const;
     };
 
-    // Шаблонный класс
     template <typename T>
     class Repository {
     private:
@@ -295,7 +291,6 @@ namespace venteh {
         size_t size() const { return items.size(); }
     };
 
-    // Синглтон
     class AutoSalon {
     private:
         static AutoSalon* instance;
@@ -323,7 +318,6 @@ namespace venteh {
         void setNextSaleId(int id) { if (id >= nextSaleId) nextSaleId = id + 1; }
     };
 
-    // Сервисы
     class FileManager {
     public:
         static void loadAll();
@@ -344,7 +338,6 @@ namespace venteh {
         static string inputPassword(const string& prompt);
     };
 
-    // Логика
     namespace Logic {
         void showCars(); void showNewCars(); void showUsedCars();
         void showClients(); void showSales(); void showSoldCars();
@@ -352,7 +345,7 @@ namespace venteh {
         void addClient(); void editClient(); void deleteClient();
         void addSale(); void buyCar(int clientId); void moderation();
         void searchByBrand(); void searchByPrice(); void searchByYear(); void searchByEngineVolume(); void searchByCity();
-        void sortByPriceAsc(); void top5();
+        void sortByPriceAsc(); void top5(); void exportReportToFile();
         void sellMyCar(int clientId); void viewMyInfo(int clientId); void editMyInfo(int clientId); void removeMyCar(int clientId); void showMyCars(int clientId);
     }
 

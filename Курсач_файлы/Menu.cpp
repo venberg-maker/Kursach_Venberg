@@ -106,11 +106,20 @@ namespace venteh {
     }
 
     void MenuManager::adminMenu() {
-        const char* items[] = { "1. Просмотр данных", "2. Добавить запись", "3. Изменить запись", "4. Удалить запись", "5. Поиск автомобилей", "6. Сортировка автомобилей", "7. Топ-5 самых востребованных авто", "8. Модерация объявлений", "9. Перевоз авто в другой город", "0. Выход в главное меню" };
+        const char* items[] = {
+            "1. Просмотр данных", "2. Добавить запись", "3. Изменить запись",
+            "4. Удалить запись", "5. Поиск автомобилей", "6. Сортировка автомобилей",
+            "7. Топ-5 самых востребованных авто", "8. Модерация объявлений",
+            "9. Перевоз авто в другой город", "10. Экспорт отчета о продажах",
+            "0. Выход в главное меню"
+        };
         int choice;
         do {
-            system("cls"); utils::setColor(8); cout << "=========================================\n"; utils::setColor(9); cout << "         МЕНЮ АДМИНИСТРАТОРА           \n"; utils::setColor(8); cout << "=========================================\n"; utils::setColor(7);
-            choice = selectMenuItem(5, items, 10, "");
+            system("cls"); utils::setColor(8); cout << "=========================================\n"; utils::setColor(9); 
+            cout << "         МЕНЮ АДМИНИСТРАТОРА           \n"; 
+            utils::setColor(8); cout << "=========================================\n"; utils::setColor(7);
+
+            choice = selectMenuItem(5, items, 11, "");
             if (choice == 0) viewDataMenu();
             else if (choice == 1) addMenu();
             else if (choice == 2) editMenu();
@@ -120,7 +129,8 @@ namespace venteh {
             else if (choice == 6) Logic::top5();
             else if (choice == 7) Logic::moderation();
             else if (choice == 8) Logic::moveCarToCity();
-        } while (choice != 9);
+            else if (choice == 9) Logic::exportReportToFile(); 
+        } while (choice != 10); 
     }
 
     void MenuManager::userMenu(int clientId) {
@@ -131,7 +141,9 @@ namespace venteh {
         };
         int choice;
         do {
-            system("cls"); utils::setColor(8); cout << "=========================================\n"; utils::setColor(9); cout << "          МЕНЮ ПОЛЬЗОВАТЕЛЯ            \n"; utils::setColor(8); cout << "=========================================\n"; utils::setColor(7);
+            system("cls"); utils::setColor(8); cout << "=========================================\n"; utils::setColor(9); 
+            cout << "          МЕНЮ ПОЛЬЗОВАТЕЛЯ            \n"; 
+            utils::setColor(8); cout << "=========================================\n"; utils::setColor(7);
             choice = selectMenuItem(5, items, 11, "");
             if (choice == 0) Logic::showUsedCars();
             else if (choice == 1) Logic::showNewCars();

@@ -33,8 +33,9 @@ namespace venteh {
         }
         string getInitials(const string& surname, const string& name, const string& patr) {
             string res = surname;
-            if (!name.empty()) res += string(" ") + name[0] + ".";
-            if (!patr.empty()) res += string(" ") + patr[0] + ".";
+            res.reserve(surname.size() + 8);
+            if (!name.empty()) { res += ' '; res += name[0]; res += '.'; }
+            if (!patr.empty()) { res += ' '; res += patr[0]; res += '.'; }
             return res;
         }
         string wrapText(const string& text, size_t width) {
@@ -52,6 +53,17 @@ namespace venteh {
                 if (cin >> val && val >= min && val <= max) { InputHelper::clearBuffer(); return val; }
                 cout << "ќшибка ввода! ¬ведите число от " << min << " до " << max << ": ";
                 cin.clear(); InputHelper::clearBuffer();
+            }
+        }
+
+        void printCell(ostream& os, const string& text, size_t width) {
+            os << left << setw(width);
+            if (text.length() > width) {
+                os.write(text.data(), width - 2);
+                os << "..";
+            }
+            else {
+                os << text;
             }
         }
 

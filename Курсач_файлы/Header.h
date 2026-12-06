@@ -53,6 +53,7 @@ namespace venteh {
         string sha256_sim(const string& input);
         string makePasswordHash(const string& password);
         bool verifyPassword(const string& password, const string& stored);
+        void printCell(ostream& os, const string& text, size_t width);
     }
 
     class Entity {

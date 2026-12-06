@@ -17,11 +17,11 @@ namespace venteh {
         cout << "+----+------+--------------------+--------------------+----------------------+--------------------------+----------------------+\n";
     }
     void Client::print(int index) const {
-        cout << "| " << setw(2) << right << index + 1 << " | " << setw(4) << right << id << " | "
-            << setw(18) << left << (surname.length() > 18 ? surname.substr(0, 16) + ".." : surname) << " | "
-            << setw(18) << left << (name.length() > 18 ? name.substr(0, 16) + ".." : name) << " | "
-            << setw(20) << left << (patronymic.length() > 20 ? patronymic.substr(0, 18) + ".." : patronymic) << " | "
-            << setw(24) << left << (address.length() > 24 ? address.substr(0, 22) + ".." : address) << " | "
+        cout << "| " << setw(2) << right << index + 1 << " | " << setw(4) << right << id << " | ";
+        utils::printCell(cout, surname, 18); cout << " | ";
+        utils::printCell(cout, name, 18); cout << " | ";
+        utils::printCell(cout, patronymic, 20); cout << " | ";
+        utils::printCell(cout, address, 24); cout << " | "
             << setw(20) << left << phone << " |\n";
         cout << "+----+------+--------------------+--------------------+----------------------+--------------------------+----------------------+\n";
     }
@@ -85,15 +85,17 @@ namespace venteh {
         cout << "+----+------+--------------------+--------------------+------+------------------+--------------------+------------+-----------------+\n";
     }
     void Car::print(int index) const {
-        cout << "| " << setw(2) << right << index + 1 << " | " << setw(4) << right << id << " | "
-            << setw(18) << left << (brand.length() > 18 ? brand.substr(0, 16) + ".." : brand) << " | "
-            << setw(18) << left << (model.length() > 18 ? model.substr(0, 16) + ".." : model) << " | "
-            << setw(4) << right << year << " | " << setw(16) << left << (color.length() > 16 ? color.substr(0, 14) + ".." : color) << " | "
-            << setw(18) << left << (type.length() > 18 ? type.substr(0, 16) + ".." : type) << " | "
+        cout << "| " << setw(2) << right << index + 1 << " | " << setw(4) << right << id << " | ";
+        utils::printCell(cout, brand, 18); cout << " | ";
+        utils::printCell(cout, model, 18); cout << " | "
+            << setw(4) << right << year << " | ";
+        utils::printCell(cout, color, 16); cout << " | ";
+        utils::printCell(cout, type, 18); cout << " | "
             << setw(10) << right << fixed << setprecision(2) << price << " | "
             << setw(15) << left << city << " |\n";
         cout << "+----+------+--------------------+--------------------+------+------------------+--------------------+------------+-----------------+\n";
     }
+
     void Car::printDetails(int index) const {
         system("cls");
         cout << "\n=========================================================================\n";
@@ -143,19 +145,23 @@ namespace venteh {
         cout << "| №  | ID | Марка        | Модель       | Год  | Цвет         | Тип         | Цена,$  | Дата       | Покупатель      | Продавец     |\n";
         cout << "+----+----+--------------+--------------+------+--------------+-------------+---------+------------+-----------------+--------------+\n";
     }
+
     void SoldCar::print(int index) const {
         string buyerName = "Гость";
         if (clientId > 0) {
             auto c = AutoSalon::getInstance().getClients().findById(clientId);
             if (c) buyerName = utils::getInitials(c->getSurname(), c->getName(), c->getPatronymic());
         }
-        cout << "| " << setw(2) << right << index + 1 << " | " << setw(2) << right << id << " | "
-            << setw(12) << left << (brand.length() > 12 ? brand.substr(0, 10) + ".." : brand) << " | "
-            << setw(12) << left << (model.length() > 12 ? model.substr(0, 10) + ".." : model) << " | "
-            << setw(4) << right << year << " | " << setw(12) << left << (color.length() > 12 ? color.substr(0, 10) + ".." : color) << " | "
-            << setw(11) << left << (type.length() > 11 ? type.substr(0, 9) + ".." : type) << " | "
+        cout << "| " << setw(2) << right << index + 1 << " | " << setw(2) << right << id << " | ";
+        utils::printCell(cout, brand, 12); cout << " | ";
+        utils::printCell(cout, model, 12); cout << " | "
+            << setw(4) << right << year << " | ";
+        utils::printCell(cout, color, 12); cout << " | ";
+        utils::printCell(cout, type, 11); cout << " | "
             << setw(7) << right << fixed << setprecision(0) << price << " | "
-            << setw(10) << left << date << " | " << setw(15) << left << buyerName << " | " << setw(12) << left << seller << " |\n";
+            << setw(10) << left << date << " | ";
+        utils::printCell(cout, buyerName, 15); cout << " | ";
+        utils::printCell(cout, seller, 12); cout << " |\n";
         cout << "+----+----+--------------+--------------+------+--------------+-------------+---------+------------+-----------------+--------------+\n";
     }
 

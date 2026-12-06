@@ -26,7 +26,7 @@ namespace venteh {
             map<string, vector<shared_ptr<Car>>> warehouse;
             for (auto& c : list) {
                 if (c->getIsApproved() && !c->getIsSold() && c->getIsNew()) {
-                    string key = string(c->getBrand()) + "|" + c->getModel() + "|" + to_string(c->getYear()) + "|" + c->getCity();
+                    string key = c->getBrand() + "|" + c->getModel() + "|" + to_string(c->getYear()) + "|" + c->getCity();
                     warehouse[key].push_back(c);
                 }
             }
@@ -252,7 +252,7 @@ namespace venteh {
                 map<string, vector<shared_ptr<Car>>> warehouse;
                 for (auto& c : list) {
                     if (c->getIsApproved() && !c->getIsSold() && c->getIsNew()) {
-                        string key = string(c->getBrand()) + "|" + c->getModel() + "|" + to_string(c->getYear()) + "|" + c->getCity();
+                        string key = c->getBrand() + "|" + c->getModel() + "|" + to_string(c->getYear()) + "|" + c->getCity();
                         warehouse[key].push_back(c);
                     }
                 }
@@ -642,7 +642,7 @@ namespace venteh {
         void top5() {
             system("cls"); auto& sold = AutoSalon::getInstance().getSoldCars().getAll();
             if (sold.empty()) { cout << "Нет данных о продажах.\n"; utils::pause(); return; }
-            map<string, int> stats; for (auto& c : sold) stats[string(c->getBrand()) + " " + c->getModel()]++;
+            map<string, int> stats; for (auto& c : sold) stats[c->getBrand() + " " + c->getModel()]++;
             vector<pair<string, int>> v(stats.begin(), stats.end());
             sort(v.begin(), v.end(), [](auto& a, auto& b) { return a.second > b.second; });
 
@@ -714,7 +714,7 @@ namespace venteh {
 
             map<string, int> stats;
             for (auto& c : sold) {
-                stats[string(c->getBrand()) + " " + c->getModel()]++;
+                stats[c->getBrand() + " " + c->getModel()]++;
             }
             vector<pair<string, int>> v(stats.begin(), stats.end());
             sort(v.begin(), v.end(), [](auto& a, auto& b) { return a.second > b.second; });

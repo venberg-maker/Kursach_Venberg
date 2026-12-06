@@ -4,9 +4,9 @@ namespace venteh {
 
     void MenuManager::displayMenuItem(int y, const string& text, bool isSelected) {
         utils::gotoxy(5, y);
-        if (isSelected) { utils::setColor(9); cout << "-> " << text; utils::setColor(7); }
-        else { utils::setColor(9); cout << "   " << text; utils::setColor(7); }
-        cout << "                                ";
+        utils::setColor(9);
+        cout << (isSelected ? "-> " : "   ") << left << setw(45) << text;
+        utils::setColor(7);
     }
 
     int MenuManager::selectMenuItem(int startY, const char* items[], int itemCount, const string& title) {
